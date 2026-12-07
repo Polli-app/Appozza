@@ -1,0 +1,53 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+:root {
+  color-scheme: light;
+  --ink: #17212b; --muted: #6d7782; --line: #e4e8ec; --bg: #f5f6f7;
+  --card: #fff; --accent: #263746; --accent-soft: #edf1f4; --ok: #16834a;
+  --radius: 18px; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); min-height: 100vh; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+.app-shell { width: min(100%, 560px); min-height: 100vh; margin: 0 auto; padding: 22px 18px 34px; }
+.topbar { display:flex; align-items:center; justify-content:space-between; margin-bottom:30px; }
+.brand { font-size: 15px; font-weight:700; letter-spacing:.02em; }
+.pill { color:var(--ok); background:#e9f5ee; padding:7px 10px; border-radius:999px; font-size:11px; font-weight:600; }
+.progress { display:flex; gap:7px; margin: 22px 0 30px; }
+.progress span { height:5px; flex:1; border-radius:10px; background:#e2e6e9; }
+.progress span.active { background:var(--accent); }
+.eyebrow { color:var(--muted); font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin:0 0 10px; }
+h1 { font-size:28px; line-height:1.15; letter-spacing:-.04em; margin:0 0 10px; }
+.lead { color:var(--muted); line-height:1.55; font-size:14px; margin:0 0 26px; }
+.form-card, .panel { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:20px; box-shadow:0 8px 28px rgba(20,32,43,.035); }
+.field { display:flex; flex-direction:column; gap:8px; margin-bottom:17px; }
+label { font-size:12px; font-weight:600; color:#394550; }
+input, select { width:100%; min-height:48px; border:1px solid #dce1e5; border-radius:11px; padding:0 13px; background:#fff; color:var(--ink); outline:none; }
+input:focus, select:focus { border-color:#647789; box-shadow:0 0 0 3px rgba(100,119,137,.12); }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:0 12px; }
+.actions { display:flex; gap:10px; margin-top:22px; }
+.btn { min-height:49px; border:0; border-radius:12px; padding:0 18px; font-weight:600; font-size:14px; }
+.btn.primary { background:var(--accent); color:#fff; flex:1; }
+.btn.secondary { background:var(--accent-soft); color:var(--ink); }
+.btn:disabled { opacity:.45; cursor:not-allowed; }
+.choice { display:flex; gap:12px; align-items:flex-start; border:1px solid var(--line); border-radius:13px; padding:15px; margin:10px 0; cursor:pointer; }
+.choice:has(input:checked) { border-color:#526678; background:#f6f8f9; }
+.choice input { width:18px; min-height:18px; margin:2px 0 0; accent-color:var(--accent); }
+.choice strong { display:block; font-size:14px; margin-bottom:4px; }
+.choice small { color:var(--muted); line-height:1.45; display:block; }
+.note { font-size:11px; line-height:1.5; color:var(--muted); margin:14px 0 0; }
+.home-head { padding:12px 2px 24px; }
+.home-head h1 { font-size:30px; }
+.home-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.tile { background:#fff; border:1px solid var(--line); border-radius:16px; padding:19px 16px; min-height:128px; }
+.tile .ico { width:38px; height:38px; display:grid; place-items:center; background:#f0f3f5; border-radius:12px; margin-bottom:15px; font-size:19px; }
+.tile strong { display:block; font-size:14px; }
+.tile small { display:block; color:var(--muted); margin-top:5px; font-size:11px; }
+.section-title { font-size:13px; font-weight:700; margin:24px 0 10px; }
+.profile-row { display:flex; justify-content:space-between; gap:14px; padding:12px 0; border-bottom:1px solid var(--line); font-size:12px; }
+.profile-row:last-child { border-bottom:0; }
+.profile-row span:first-child { color:var(--muted); }
+.footer { text-align:center; color:#929ba3; font-size:10px; padding:28px 0 0; }
+.error { color:#b42318; font-size:12px; margin-top:10px; }
+.loading { color:var(--muted); padding:30px 0; }
+@media (max-width:380px) { .grid2 { grid-template-columns:1fr; } .app-shell { padding-inline:14px; } }
