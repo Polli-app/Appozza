@@ -5,32 +5,40 @@ const app = document.getElementById("app");
 
 function openDB() {
   return new Promise((resolve, reject) => {
+    if (!("indexedDB" in window)) return reject(new Error("IndexedDB non è disponibile in questo browser."));
     const request = indexedDB.open(DB_NAME, DB_VERSION);
     request.onupgradeneeded = () => {
       const db = request.result;
       if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE, { keyPath: "id" });
     };
     request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
+    request.onerror = () => reject(request.error || new Error("Apertura archivio non riuscita."));
+    request.onblocked = () => reject(new Error("Archivio occupato da un'altra scheda. Chiudi le altre schede dell'app e riprova."));
   });
 }
 async function readProfile() {
   const db = await openDB();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE, "readonly");
-    const req = tx.objectStore(STORE).get("profile");
-    req.onsuccess = () => resolve(req.result || null);
-    req.onerror = () => reject(req.error);
-  });
+  try {
+    return await new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, "readonly");
+      const req = tx.objectStore(STORE).get("profile");
+      req.onsuccess = () => resolve(req.result || null);
+      req.onerror = () => reject(req.error || new Error("Lettura del profilo non riuscita."));
+      tx.onabort = () => reject(tx.error || new Error("Lettura del profilo interrotta."));
+    });
+  } finally { db.close(); }
 }
 async function saveProfile(profile) {
   const db = await openDB();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE, "readwrite");
-    tx.objectStore(STORE).put({ id: "profile", ...profile, setupCompleted: true, updatedAt: new Date().toISOString() });
-    tx.oncomplete = resolve;
-    tx.onerror = () => reject(tx.error);
-  });
+  try {
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, "readwrite");
+      tx.objectStore(STORE).put({ id: "profile", ...profile, setupCompleted: true, updatedAt: new Date().toISOString() });
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error || new Error("Salvataggio non riuscito."));
+      tx.onabort = () => reject(tx.error || new Error("Salvataggio interrotto dal browser."));
+    });
+  } finally { db.close(); }
 }
 function escapeHTML(value="") {
   return String(value).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
@@ -57,23 +65,25 @@ function showStep1(error="") {
 }
 function showStep2(error="") {
   const email = sessionStorage.getItem("setupEmail") || "";
+  const previous = JSON.parse(sessionStorage.getItem("setupProfessional") || "{}");
+  const val = key => escapeHTML(previous[key] || "");
   shell(`<p class="eyebrow">Passaggio 2 di 3</p><h1>I tuoi dati professionali</h1><p class="lead">Queste informazioni compariranno automaticamente nelle fatture.</p>
     <form id="step2" class="form-card">
-      <div class="field"><label for="fullName">Nome e cognome *</label><input id="fullName" name="fullName" autocomplete="name" required placeholder="Nome Cognome"></div>
+      <div class="field"><label for="fullName">Nome e cognome *</label><input id="fullName" name="fullName" autocomplete="name" required placeholder="Nome Cognome" value="${val("fullName")}"></div>
       <div class="grid2">
-        <div class="field"><label for="taxCode">Codice fiscale *</label><input id="taxCode" name="taxCode" maxlength="16" required placeholder="Codice fiscale"></div>
-        <div class="field"><label for="vat">Partita IVA *</label><input id="vat" name="vat" inputmode="numeric" maxlength="11" required placeholder="11 cifre"></div>
+        <div class="field"><label for="taxCode">Codice fiscale *</label><input id="taxCode" name="taxCode" maxlength="16" required placeholder="Codice fiscale" value="${val("taxCode")}"></div>
+        <div class="field"><label for="vat">Partita IVA *</label><input id="vat" name="vat" inputmode="numeric" maxlength="11" required placeholder="11 cifre" value="${val("vat")}"></div>
       </div>
-      <div class="field"><label for="address">Indirizzo professionale *</label><input id="address" name="address" autocomplete="street-address" required placeholder="Via e numero civico"></div>
+      <div class="field"><label for="address">Indirizzo professionale *</label><input id="address" name="address" autocomplete="street-address" required placeholder="Via e numero civico" value="${val("address")}"></div>
       <div class="grid2">
-        <div class="field"><label for="zip">CAP *</label><input id="zip" name="zip" inputmode="numeric" maxlength="5" required placeholder="00000"></div>
-        <div class="field"><label for="city">Città *</label><input id="city" name="city" required placeholder="Città"></div>
+        <div class="field"><label for="zip">CAP *</label><input id="zip" name="zip" inputmode="numeric" maxlength="5" required placeholder="00000" value="${val("zip")}"></div>
+        <div class="field"><label for="city">Città *</label><input id="city" name="city" required placeholder="Città" value="${val("city")}"></div>
       </div>
       <div class="grid2">
-        <div class="field"><label for="province">Provincia</label><input id="province" name="province" maxlength="2" placeholder="RM"></div>
-        <div class="field"><label for="phone">Telefono</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Facoltativo"></div>
+        <div class="field"><label for="province">Provincia</label><input id="province" name="province" maxlength="2" placeholder="RM" value="${val("province")}"></div>
+        <div class="field"><label for="phone">Telefono</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Facoltativo" value="${val("phone")}"></div>
       </div>
-      <div class="field"><label for="pec">PEC</label><input id="pec" name="pec" type="email" placeholder="Facoltativa"></div>
+      <div class="field"><label for="pec">PEC</label><input id="pec" name="pec" type="email" placeholder="Facoltativa" value="${val("pec")}"></div>
       ${error?`<div class="error">${escapeHTML(error)}</div>`:""}
       <div class="actions"><button class="btn secondary" type="button" id="back">Indietro</button><button class="btn primary" type="submit">Continua</button></div>
     </form>`,2);
@@ -82,6 +92,7 @@ function showStep2(error="") {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(e.currentTarget).entries());
     data.email = email;
+    sessionStorage.setItem("setupProfessional", JSON.stringify(data));
     data.taxCode = data.taxCode.trim().toUpperCase();
     data.vat = data.vat.trim();
     if (!/^\d{11}$/.test(data.vat)) return showStep2("La partita IVA deve contenere 11 cifre.");
@@ -102,16 +113,26 @@ function showStep3() {
   document.getElementById("back").onclick = showStep2;
   document.getElementById("step3").addEventListener("submit", async e => {
     e.preventDefault();
+    const button = document.querySelector('#step3 button[type="submit"]');
+    button.disabled = true;
+    button.textContent = "Salvataggio…";
     const professional = JSON.parse(sessionStorage.getItem("setupProfessional") || "{}");
     const regime = new FormData(e.currentTarget).get("regime");
     try {
       await saveProfile({ ...professional, regime });
+      const savedProfile = await readProfile();
+      if (!savedProfile || !savedProfile.setupCompleted) throw new Error("Il profilo non risulta presente nell'archivio locale.");
       sessionStorage.removeItem("setupEmail");
       sessionStorage.removeItem("setupProfessional");
-      showHome();
+      showHome(savedProfile);
     } catch (err) {
-      shell(`<h1>Non è stato possibile salvare</h1><p class="lead">Il browser non ha consentito il salvataggio locale. Riprova o apri l'app da Chrome.</p><button class="btn primary" id="retry">Riprova</button>`);
-      document.getElementById("retry").onclick = showStep3;
+      button.disabled = false;
+      button.textContent = "Riprova";
+      const message = err && err.message ? err.message : "Errore non identificato.";
+      const error = document.createElement("p");
+      error.className = "error";
+      error.textContent = `Non è stato possibile completare il salvataggio: ${message}`;
+      document.getElementById("step3").insertBefore(error, document.querySelector("#step3 .actions"));
     }
   });
 }

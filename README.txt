@@ -1,30 +1,11 @@
-GESTIONALE FISIOTERAPISTA – VERSIONE 0.1
+PHYSIOFLOW - Gestionale personale per fisioterapista
 
-CONTENUTO
-- Configurazione iniziale in tre passaggi: email, dati professionali, regime fiscale.
-- Salvataggio locale dei dati con IndexedDB.
-- Riapertura direttamente sulla Home dopo la configurazione.
-- Service worker per la cache offline.
-- Interfaccia responsive per smartphone.
+Correzione principale: dopo il salvataggio, il codice chiamava showHome() senza passare il profilo. La Home leggeva quindi proprietà di un valore non definito e l'errore veniva mostrato erroneamente come problema di salvataggio. Ora il profilo viene riletto dal database e passato correttamente alla Home.
 
-IMPORTANTE
-Questa è una prima base funzionante per verificare il flusso iniziale.
-Le sezioni Pazienti, Fatture, PDF, pagamenti e Salvadanaio fiscale non sono ancora implementate.
-I dati non sono ancora cifrati e non c'è autenticazione con password.
-Non utilizzare ancora questa versione per archiviare dati reali di pazienti.
+Altre modifiche: gestione più chiara degli errori IndexedDB, chiusura delle connessioni al database, mantenimento dei dati inseriti in caso di errori di validazione, ripristino dei dati tornando indietro e restyling blu notte + lime. Aggiornata anche la versione della cache del service worker.
 
-COME PROVARLA
-1. Estrai lo ZIP sul computer.
-2. Pubblica il contenuto su un hosting statico HTTPS oppure avvia un server locale di sviluppo.
-   Per esempio, con Python installato: python -m http.server 8000
-3. Apri http://localhost:8000 con Chrome.
-4. Completa i tre passaggi.
-5. Ricaricando la pagina, dovresti ritrovarti direttamente nella Home.
+NOTA FATTURA: in questo ZIP non è ancora presente una schermata di fatturazione né un modello PDF. Sono state predisposte le classi CSS invoice-meta-box e invoice-total-box con fondo verde salvia (#DCE8D9) e testo verde bosco (#244C3B), ma non esistono ancora i riquadri grafici da modificare.
 
-INSTALLAZIONE ANDROID
-Per installarla come PWA serve un indirizzo HTTPS (localhost è un'eccezione per i test).
-Apri il sito con Chrome Android, menu ⋮, quindi "Installa app" o "Aggiungi a schermata Home".
+AGGIORNAMENTO GITHUB: estrai lo ZIP e sostituisci nel repository i file omonimi mantenendo le cartelle. Poi attendi GitHub Pages. Su Android chiudi completamente la PWA e riaprila; se necessario apri il sito da Chrome e ricarica.
 
-RESET DELLA DEMO
-Per ripetere la configurazione, cancella i dati del sito dal browser (Impostazioni sito > Memoria > Cancella dati).
-Questo elimina il profilo locale salvato.
+I dati restano sul dispositivo. Non inserire dati reali dei pazienti finché non saranno implementati adeguati controlli di sicurezza, backup e protezione dei dati.
