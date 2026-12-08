@@ -1,1 +1,6 @@
-PhysioFlow v5 — prototipo. Caricare tutti i file e la cartella assets nella radice dello stesso repository GitHub Pages, sostituendo i precedenti. Aprire il sito e ricaricare dopo l'aggiornamento. Non cancellare i dati del sito. Profilo e archivio in IndexedDB locale. Usare esclusivamente dati fittizi: mancano autenticazione, cifratura applicativa e backup. Registro fatture in bozza, stampa PDF tramite browser, nessun invio fiscale. Accantonamento percentuale manuale. Test sintattico JavaScript, non testato su Android.
+PhysioFlow V6
+Aggiornare tutti i file nello stesso repository senza cancellare i dati del sito.
+Profilo professionale modificabile dalla Home. Numero albo facoltativo.
+Icona Android PNG 192 e 512, aggiornamento gestito dal browser.
+RAM: nessuna misurazione su Android; evitare cancellazione dei dati locali.
+Prototipo: fatture in bozza, dati fittizi fino a protezione e backup.
