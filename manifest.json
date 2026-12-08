@@ -1,12 +1,12 @@
 {
-  "name": "Gestionale Fisioterapista",
-  "short_name": "Gestionale",
+  "name": "PhysioFlow \u2013 Gestionale",
+  "short_name": "PhysioFlow",
   "description": "Gestionale personale per fisioterapista",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f6f7",
-  "theme_color": "#17212b",
+  "background_color": "#eff5f3",
+  "theme_color": "#142c3c",
   "icons": [
     {
       "src": "assets/icon.svg",
