@@ -140,11 +140,11 @@ function showHome(profile) {
   const name = escapeHTML(profile.fullName || "Professionista");
   const regime = profile.regime === "forfettario" ? "Forfettario" : "Ordinario";
   shell(`<section class="home-head"><p class="eyebrow">La tua attività</p><h1>Ciao, ${name.split(" ")[0]}</h1><p class="lead">Il tuo gestionale è pronto. Da qui potrai amministrare la tua attività professionale.</p></section>
-    <section class="home-grid">
-      <div class="tile"><div class="ico">♙</div><strong>Pazienti</strong><small>Anagrafica pazienti</small></div>
-      <div class="tile"><div class="ico">▤</div><strong>Fatture</strong><small>Crea e consulta</small></div>
-      <div class="tile"><div class="ico">◉</div><strong>Salvadanaio fiscale</strong><small>Stime e accantonamenti</small></div>
-      <div class="tile"><div class="ico">▥</div><strong>Riepiloghi</strong><small>Incassi e pagamenti</small></div>
+    <section class="home-grid" aria-label="Sezioni del gestionale">
+      <button class="tile" type="button" data-section="Pazienti"><span class="ico" aria-hidden="true">♙</span><strong>Pazienti</strong><small>Anagrafica pazienti</small><span class="tile-arrow" aria-hidden="true">↗</span></button>
+      <button class="tile" type="button" data-section="Fatture"><span class="ico" aria-hidden="true">▤</span><strong>Fatture</strong><small>Crea e consulta</small><span class="tile-arrow" aria-hidden="true">↗</span></button>
+      <button class="tile" type="button" data-section="Salvadanaio fiscale"><span class="ico" aria-hidden="true">◉</span><strong>Salvadanaio fiscale</strong><small>Stime e accantonamenti</small><span class="tile-arrow" aria-hidden="true">↗</span></button>
+      <button class="tile" type="button" data-section="Riepiloghi"><span class="ico" aria-hidden="true">▥</span><strong>Riepiloghi</strong><small>Incassi e pagamenti</small><span class="tile-arrow" aria-hidden="true">↗</span></button>
     </section>
     <h2 class="section-title">Profilo professionale</h2>
     <section class="panel">
@@ -154,7 +154,29 @@ function showHome(profile) {
       ${row("Indirizzo", [profile.address, profile.zip, profile.city, profile.province].filter(Boolean).join(" · "))}
       ${row("Regime fiscale", regime)}
     </section>
-    <p class="note">Questa è la prima base dell'app: le sezioni Pazienti, Fatture e Salvadanaio sono predisposte come aree di sviluppo, non ancora operative.</p>`);
+    <p class="note">Le sezioni sono già raggiungibili dal menu; le funzioni interne verranno attivate progressivamente.</p>`);
+  document.querySelectorAll("[data-section]").forEach(button => {
+    button.addEventListener("click", () => showSection(button.dataset.section));
+  });
+}
+function showSection(section) {
+  const descriptions = {
+    "Pazienti": "Qui verrà inserita l'anagrafica dei pazienti, con i dati necessari per compilare rapidamente le fatture.",
+    "Fatture": "Qui potrai creare le fatture, generare il PDF, archiviarle e registrare i pagamenti.",
+    "Salvadanaio fiscale": "Qui troverai la stima degli accantonamenti fiscali e contributivi e il netto indicativo.",
+    "Riepiloghi": "Qui saranno disponibili i riepiloghi mensili e annuali di fatture, incassi e pagamenti."
+  };
+  shell(`<button class="back-home" id="back-home" type="button">← Torna alla Home</button>
+    <section class="section-screen">
+      <span class="section-screen-icon" aria-hidden="true">✳</span>
+      <p class="eyebrow">PHYSIO MANAGEMENT</p>
+      <h1>${escapeHTML(section)}</h1>
+      <p class="lead">${escapeHTML(descriptions[section] || "Sezione del gestionale.")}</p>
+      <div class="coming-soon"><strong>Sezione in preparazione</strong><span>Il collegamento funziona, ma gli strumenti di questa sezione non sono ancora stati implementati.</span></div>
+    </section>`);
+  document.getElementById("back-home").addEventListener("click", async () => {
+    try { showHome(await readProfile()); } catch (e) { showStep1("Non riesco a recuperare il profilo salvato."); }
+  });
 }
 function row(label, value) { return `<div class="profile-row"><span>${escapeHTML(label)}</span><strong>${escapeHTML(value || "—")}</strong></div>`; }
 async function start() {

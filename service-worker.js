@@ -1,4 +1,4 @@
-const CACHE = "gestionale-v2";
+const CACHE = "gestionale-v3";
 const FILES = ["./", "./index.html", "./style.css", "./app.js", "./manifest.json", "./assets/icon.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)));

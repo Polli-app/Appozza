@@ -1,11 +1,22 @@
 PHYSIOFLOW - Gestionale personale per fisioterapista
 
-Correzione principale: dopo il salvataggio, il codice chiamava showHome() senza passare il profilo. La Home leggeva quindi proprietà di un valore non definito e l'errore veniva mostrato erroneamente come problema di salvataggio. Ora il profilo viene riletto dal database e passato correttamente alla Home.
+Modifiche della versione 3:
+- verde dei riquadri fattura più brillante: #BFE8C5, con testo verde scuro;
+- schede Pazienti, Fatture, Salvadanaio fiscale e Riepiloghi ora sono veri pulsanti;
+- cliccando una scheda si apre la relativa schermata introduttiva, con pulsante per tornare alla Home;
+- le funzioni interne delle quattro sezioni non sono ancora implementate;
+- aggiornata la cache del service worker per distribuire la nuova versione.
 
-Altre modifiche: gestione più chiara degli errori IndexedDB, chiusura delle connessioni al database, mantenimento dei dati inseriti in caso di errori di validazione, ripristino dei dati tornando indietro e restyling blu notte + lime. Aggiornata anche la versione della cache del service worker.
+ATTENZIONE:
+Nel progetto attuale non esiste ancora il generatore PDF né il layout completo della fattura.
+Le classi CSS invoice-meta-box e invoice-total-box definiscono il colore desiderato per i
+due riquadri quando verrà aggiunto il modello PDF.
 
-NOTA FATTURA: in questo ZIP non è ancora presente una schermata di fatturazione né un modello PDF. Sono state predisposte le classi CSS invoice-meta-box e invoice-total-box con fondo verde salvia (#DCE8D9) e testo verde bosco (#244C3B), ma non esistono ancora i riquadri grafici da modificare.
+Aggiornamento:
+1. Estrai lo ZIP.
+2. Sostituisci i file del repository GitHub con quelli contenuti nella cartella physioflow_v2.
+3. Attendi GitHub Pages.
+4. Chiudi completamente la PWA e riaprila. Se non aggiorna, ricarica il sito da Chrome.
 
-AGGIORNAMENTO GITHUB: estrai lo ZIP e sostituisci nel repository i file omonimi mantenendo le cartelle. Poi attendi GitHub Pages. Su Android chiudi completamente la PWA e riaprila; se necessario apri il sito da Chrome e ricarica.
-
-I dati restano sul dispositivo. Non inserire dati reali dei pazienti finché non saranno implementati adeguati controlli di sicurezza, backup e protezione dei dati.
+I dati sono conservati localmente sul dispositivo. Non inserire dati reali dei pazienti
+finché non saranno implementati adeguati controlli di sicurezza, backup e protezione.
