@@ -1,6 +1,6 @@
-// PhysioFlow V8 - correzione cache e aggiornamento WebAPK
+// PhysioFlow V9 - cache e aggiornamento WebAPK
 const PREFIX = 'gestionale-v';
-const CACHE = 'gestionale-v8-hotfix1';
+const CACHE = 'gestionale-v9';
 const BASE = new URL('./', self.location.href);
 const absolute = path => new URL(path, BASE).href;
 const FILES = ['./index.html', './style.css', './app.js', './assets/icon.svg'];
