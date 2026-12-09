@@ -1,9 +1,9 @@
-// PhysioFlow V9 - cache e aggiornamento WebAPK
+// PhysioFlow V10.1 - cache e aggiornamento WebAPK
 const PREFIX = 'gestionale-v';
-const CACHE = 'gestionale-v9';
+const CACHE = 'gestionale-v10.1';
 const BASE = new URL('./', self.location.href);
 const absolute = path => new URL(path, BASE).href;
-const FILES = ['./index.html', './style.css', './app.js', './assets/icon.svg'];
+const FILES = ['./index.html', './style-v101.css', './app-v101.js', './assets/icon.svg'];
 const URLS = new Set(FILES.map(absolute));
 const HOME = new Set([BASE.href, absolute('index.html')]);
 
@@ -11,7 +11,7 @@ self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
     await cache.addAll(FILES.map(path => new Request(absolute(path), {cache: 'reload'})));
-    await self.skipWaiting();
+    // Activate after all previous app windows close; no forced takeover.
   })());
 });
 
@@ -43,12 +43,8 @@ self.addEventListener('fetch', event => {
   // Solo i due URL della Home possono usare index.html come fallback offline.
   if (request.mode === 'navigate' && HOME.has(canonical.href)) {
     event.respondWith((async () => {
-      try { return await fetch(request, {cache: 'no-cache'}); }
-      catch (error) {
-        const cached = await (await caches.open(CACHE)).match(absolute('index.html'));
-        if (cached) return cached;
-        throw error;
-      }
+      const cached = await (await caches.open(CACHE)).match(absolute('index.html'));
+      return cached || fetch(request, {cache: 'no-cache'});
     })());
     return;
   }

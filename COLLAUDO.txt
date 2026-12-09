@@ -1,0 +1,10 @@
+PHYSIOFLOW V10.1 — Verifiche eseguite
+- 30 controlli di regressione fiscale e gestionale (Node.js).
+- 24 controlli mirati: conflitti di ricorrenza, eccezioni, date e incassi, crediti, bozze, snapshot, numerazione, bollo, backup e normalizzazione importi (Node.js).
+- 6 prove con simulatore transazionale: migrazione v1->v2, scrittura selettiva, revisione obsoleta, backup/ripristino, rifiuto archivio errato, profilo obsoleto (non equivalgono a test dell'implementazione IndexedDB di Chrome).
+- 7 percorsi UI in Chromium con archivio simulato: fiscalita', riepiloghi, scheda paziente, documento definitivo e pagamento parziale, snapshot, rifiuto data futura, anno non verificato. Nessun errore JavaScript nei percorsi testati.
+- 3 gruppi di controlli simulati del Service Worker: precache coerente, pulizia selettiva, instradamento manifest/icone e Home.
+- Backup: esportazione/rilettura, rifiuto checksum alterato, lettura schema 1; PDF: verifica dei byte e del colore salvia.
+- Sintassi JavaScript, riferimenti delle risorse e integrità del pacchetto ZIP.
+
+Non eseguito: collaudo completo del database reale, migrazione reale su Android, misura RAM, installazione/aggiornamento PWA effettivo. Il browser di collaudo blocca la navigazione locale. Le prove simulate sono utili ma non sostituiscono un test sul dispositivo. Usare dati fittizi.
